@@ -12,16 +12,7 @@ import ProgressNavigator from './ProgressNavigator';
 import SplitNavigator from './SplitNavigator';
 import CoachNavigator from './CoachNavigator';
 import SettingsNavigator from './SettingsNavigator';
-
-// Placeholder home screen — replaced in Task 5
-import { View, Text } from 'react-native';
-function HomeScreen() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Home</Text>
-    </View>
-  );
-}
+import { HomeScreen } from '../screens/home/HomeScreen';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 

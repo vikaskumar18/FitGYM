@@ -4,17 +4,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { RootStackParamList } from '../types/navigation';
 import MainNavigator from './MainNavigator';
+import { ActiveWorkoutScreen } from '../screens/workout/ActiveWorkoutScreen';
+import { ExercisePickerScreen } from '../screens/workout/ExercisePickerScreen';
+import { LogMealScreen } from '../screens/nutrition/LogMealScreen';
 
-// Placeholder modal screens — replaced in Task 5
-function ActiveWorkoutScreen() {
-  return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Active Workout</Text></View>;
-}
-function ExercisePickerScreen() {
-  return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Exercise Picker</Text></View>;
-}
-function LogMealScreen() {
-  return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Log Meal</Text></View>;
-}
 function ProgramBuilderPreviewScreen() {
   return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Program Preview</Text></View>;
 }

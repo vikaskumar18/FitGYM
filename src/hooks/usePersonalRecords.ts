@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useWorkoutStore } from '../store/useWorkoutStore';
-import { useProgressStore } from '../store/useProgressStore';
 import { epley1RM } from '../utils/calculations';
+import { exerciseLibrary } from '../data/exerciseLibrary';
 import { SetEntry, WorkoutExercise } from '../types/workout';
 import { PersonalRecord } from '../types/progress';
 
@@ -23,31 +23,29 @@ function bestSetVolume(exercises: WorkoutExercise[]): Map<string, { weightKg: nu
 
 export function usePersonalRecords() {
   const sessions = useWorkoutStore((s) => s.sessions);
-  const storedPRs = useProgressStore((s) => s.personalRecords);
-  const upsertPR = useProgressStore((s) => s.upsertPR);
 
   const derivedPRs = useMemo<PersonalRecord[]>(() => {
-    const best = new Map<string, { weightKg: number; reps: number; e1RM: number; date: string }>();
+    const best = new Map<string, { weightKg: number; reps: number; e1RM: number; date: string; sessionId: string; name: string }>();
 
     for (const session of sessions) {
       const bests = bestSetVolume(session.exercises);
       for (const [exId, data] of bests) {
         const existing = best.get(exId);
         if (!existing || data.e1RM > existing.e1RM) {
-          best.set(exId, { ...data, date: session.date });
+          const def = exerciseLibrary.find((e) => e.id === exId);
+          best.set(exId, { ...data, date: session.date, sessionId: session.id, name: def?.name ?? exId });
         }
       }
     }
 
     return Array.from(best.entries()).map(([exId, data]) => ({
-      id: exId,
       exerciseDefinitionId: exId,
-      weightKg: data.weightKg,
-      reps: data.reps,
+      exerciseName: data.name,
+      bestWeightKg: data.weightKg,
+      bestReps: data.reps,
       estimatedOneRepMaxKg: data.e1RM,
-      achievedDate: data.date,
-      createdAt: data.date,
-      updatedAt: data.date,
+      achievedAt: data.date,
+      sessionId: data.sessionId,
     }));
   }, [sessions]);
 

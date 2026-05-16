@@ -4,7 +4,7 @@ import { immer } from 'zustand/middleware/immer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { nanoid } from 'nanoid/non-secure';
 
-import { CoachMessage, InsightCard } from '../types';
+import { CoachMessage, TextCoachMessage, CardCoachMessage, InsightCard } from '../types';
 
 const MAX_PERSISTED_MESSAGES = 100;
 
@@ -19,7 +19,7 @@ interface CoachState {
 }
 
 interface CoachActions {
-  addMessage(msg: Omit<CoachMessage, 'id' | 'timestamp'>): void;
+  addMessage(msg: Omit<TextCoachMessage, 'id' | 'timestamp'> | Omit<CardCoachMessage, 'id' | 'timestamp'>): void;
   updateStreamingMessage(id: string, content: string): void;
   finaliseMessage(id: string): void;
   clearConversation(): void;
