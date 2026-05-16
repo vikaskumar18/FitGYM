@@ -11,14 +11,15 @@ import { useSplitDayPlan } from '../../hooks/useSplitDayPlan';
 import { useTodaySplitStatus } from '../../hooks/useTodaySplitStatus';
 import { useSplitTemplates } from '../../hooks/useSplitTemplates';
 import { useSplitBuilder } from '../../hooks/useSplitBuilder';
-import { SplitStackParamList, RootStackParamList } from '../../types/navigation';
+import { SplitStackParamList } from '../../types/navigation';
 import { spacing } from '../../constants/spacing';
 
-type Nav = NativeStackNavigationProp<SplitStackParamList & RootStackParamList>;
+// Navigate within Split stack; use useNavigation<any> for cross-stack (ActiveWorkout lives in Root)
+type SplitNav = NativeStackNavigationProp<SplitStackParamList>;
 
 export function SplitHubScreen() {
   const theme = useTheme();
-  const navigation = useNavigation<Nav>();
+  const navigation = useNavigation<any>();
   const todayPlan = useSplitDayPlan();
   const { status, dayLabel } = useTodaySplitStatus();
   const { activeSplit, deactivateSplit } = useSplitTemplates();
